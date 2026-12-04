@@ -1,0 +1,37 @@
+{
+  "name": "dsh-technical-bid-lite",
+  "version": "1.0.0",
+  "description": "施工技术标（施工组织设计）生成插件·公开精简版：注册 technical-bid-lite 技能，内含出件方法论执行本与引擎骨架（不含客户样本与证据库）。",
+  "type": "module",
+  "main": "./index.mjs",
+  "exports": {
+    ".": "./index.mjs",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.mjs",
+    "assets",
+    "README.md",
+    "cordis.patch.yml",
+    "LICENSE"
+  ],
+  "license": "SEE LICENSE IN LICENSE",
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "skill",
+    "technical-bid",
+    "施工技术标"
+  ],
+  "dsh": {
+    "manifestVersion": 1,
+    "bundle": {
+      "patch": "./cordis.patch.yml",
+      "listedByDefault": true
+    }
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

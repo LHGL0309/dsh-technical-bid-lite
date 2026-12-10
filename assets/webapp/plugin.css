@@ -1,0 +1,53 @@
+:root{--line:#d7e2f0;--blue:#1471d9;--ink:#243447;--muted:#66768a;--bg:#f4f7fb}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 "Microsoft YaHei",system-ui,sans-serif}
+header{height:58px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:12px;padding:0 32px}
+header strong{font-size:17px}
+header nav{margin-left:auto;display:flex;gap:26px}
+header nav a{color:var(--muted);text-decoration:none;font-size:14px}
+header nav a.active,header nav a:hover{color:var(--blue)}
+.brand{width:28px;height:28px;border-radius:6px;background:linear-gradient(135deg,#1471d9,#6fb1ff)}
+.shell{max-width:1280px;margin:0 auto;padding:28px 32px 48px}
+.hero{display:flex;align-items:center;justify-content:space-between;background:linear-gradient(120deg,#fff,#eaf2fd);border:1px solid var(--line);border-radius:14px;padding:24px 28px;margin-bottom:22px}
+.hero h1{margin:0 0 6px;font-size:26px}
+.hero p{margin:0;color:var(--muted)}
+.version{background:#1471d9;color:#fff;border-radius:999px;padding:6px 14px;font-weight:700}
+.console-layout{display:grid;grid-template-columns:280px minmax(0,1fr);gap:20px;align-items:start}
+.panel{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px;margin-bottom:18px}
+.panel h2{margin:0 0 12px;font-size:18px}
+.panel h3{margin:0 0 8px;font-size:16px}
+.hint{color:var(--muted);font-size:13px}
+.title-row{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:12px}
+.steps{padding-left:22px;margin:0 0 20px;font-size:13px;line-height:1.9}
+.rules{list-style:none;padding:0;margin:0;font-size:13px;line-height:1.8}
+.rules li{padding:7px 0;border-bottom:1px dashed var(--line)}
+.rules b{color:var(--blue)}
+.tool-card{border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:16px;background:#fbfdff}
+.tool-card small{color:var(--muted);font-weight:400}
+.tool-form{display:grid;grid-template-columns:repeat(3,1fr) auto;gap:12px;align-items:end;margin-top:12px}
+.tool-form label{display:grid;gap:4px;font-size:13px}
+input{border:1px solid #b8c5d5;border-radius:6px;padding:8px 10px;font:inherit;min-width:0}
+button{border:0;border-radius:6px;background:var(--blue);color:#fff;padding:9px 16px;font:inherit;cursor:pointer}
+button:hover{filter:brightness(.95)}
+.output{background:#0f1b2d;color:#d6e6ff;border-radius:8px;padding:14px;white-space:pre-wrap;overflow:auto;max-height:420px;font:13px/1.6 Consolas,monospace}
+.script-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.script{background:#fbfdff;border:1px solid var(--line);border-radius:9px;padding:12px}
+.script code{display:block;background:#eef3fa;border-radius:5px;padding:6px 8px;font-size:12px;color:#34506f;margin-top:6px;overflow-wrap:anywhere}
+.asset-layout{display:grid;grid-template-columns:260px minmax(0,1fr);gap:16px}
+.file-tree{max-height:640px;overflow:auto;border:1px solid var(--line);border-radius:9px;padding:10px;background:#fbfdff}
+.file-tree button{display:block;width:100%;text-align:left;background:transparent;color:var(--ink);padding:5px 7px;font-size:13px;border-radius:5px}
+.file-tree button:hover{background:#e8f1fd;color:var(--blue)}
+.file-tree .folder{color:var(--muted);font-size:12px;padding:8px 7px 3px}
+.file-view{max-height:640px;overflow:auto;border:1px solid var(--line);border-radius:9px;padding:16px;background:#fff}
+.file-view h1,.file-view h2,.file-view h3{color:#21466f}
+.file-view table{border-collapse:collapse;width:100%;font-size:13px;margin:12px 0}
+.file-view th,.file-view td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+.file-view th{background:#f2f6fb}
+.file-view pre{background:#f6f8fb;border-radius:6px;padding:10px;overflow:auto;white-space:pre-wrap}
+.file-view code{background:#f2f6fb;border-radius:4px;padding:1px 4px}
+.evidence-table{border-collapse:collapse;width:100%;font-size:13px;margin-bottom:14px}
+.evidence-table th,.evidence-table td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+.evidence-table th{background:#f2f6fb}
+#status{position:fixed;right:20px;bottom:20px;max-width:420px;background:#edf5ff;border:1px solid #9dc4f5;border-radius:8px;padding:10px 14px;color:#21466f;z-index:20}
+footer{border-top:1px solid var(--line);display:flex;justify-content:space-between;padding:18px 32px;color:var(--muted);font-size:13px;background:#fff}
+@media(max-width:1000px){.console-layout,.asset-layout{grid-template-columns:1fr}.tool-form{grid-template-columns:1fr}}

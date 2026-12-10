@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>技术标助手</title>
+<link rel="stylesheet" href="./style.css">
+<header>
+  <a class="brand" href="#home" aria-label="阡陌发展"></a><strong>技术标助手</strong>
+  <nav><a href="#home">首页</a><a href="/plugin">技术标插件</a><a href="#results">我的成果</a><a href="#templates">模板管理</a><a href="#help" aria-label="帮助">ⓘ</a></nav>
+</header>
+<section class="hero" id="hero">
+  <div class="building"></div><h1>通过式技术标</h1>
+  <p>上传招标资料压缩包，按既定模板生成本工程 Word 初稿</p>
+</section>
+<main>
+  <section id="home">
+    <div class="template-choice"><label for="project-template">本次项目模板</label><select id="project-template"></select><a href="#templates">管理模板 →</a></div>
+    <div class="drop" id="drop">
+      <span class="zip-icon" aria-hidden="true"></span>
+      <h2>上传招标资料</h2>
+      <p>将 ZIP、PDF、Word 或 Excel 文件拖到此处，或点击选择文件</p>
+      <input id="zip" type="file" accept=".zip,.pdf,.docx,.xlsx" hidden>
+      <button id="choose">⇧　选择文件</button>
+      <small>选中文件后即可开始上传与解析</small>
+      <small class="drop-note">自动识别招标文件、工程量清单及答疑文件</small>
+    </div>
+    <ol class="steps"><li><i class="step-icon folder"></i>上传资料</li><li><i class="step-icon parse"></i>解析文件</li><li><i class="step-icon confirm"></i>确认目录并生成</li><li><i class="step-icon download"></i>下载成果</li></ol>
+    <div class="title-row"><h2>最近项目</h2><a href="#results">查看全部 →</a></div>
+    <div id="recent"></div><p class="hint">下载初稿后可修改，并在“我的成果”上传修改稿。</p>
+  </section>
+  <section id="work" hidden></section>
+  <section id="results" hidden><h2>我的成果</h2><div id="projects"></div></section>
+  <section id="templates" hidden>
+    <div class="title-row"><div><h2>模板管理</h2><p class="hint">将已有成果的章节结构与排版保存为可复用的模板预设</p></div>
+      <div class="actions"><button id="import-config" class="text-button">导入配置</button><button id="new-template" class="secondary">新建预设</button><button id="import-template">＋ 上传成果解析</button></div></div>
+    <input type="file" id="template-config" accept=".json" hidden>
+    <input type="file" id="template-file" accept=".docx,.pptx" hidden>
+    <p class="hint">支持 Word（.docx）和 PowerPoint（.pptx），单个文件最大 400 MB</p>
+    <div class="template-layout"><aside id="template-list"></aside><div id="template-editor"></div></div>
+  </section>
+  <section id="help" hidden>
+    <h2>使用帮助</h2>
+    <p>上传 ZIP（含招标文件、工程量清单及答疑）、PDF、DOCX 或 XLSX，单个文件最大 400 MB。扫描件请先 OCR。</p>
+    <p>核对解析结果后，生成并编辑目录。确认目录后按章生成正文，下载 Word 初稿。</p>
+    <p>生成目录和正文时，提取的资料会发送给服务端配置的模型 API。项目和修改稿保存在当前浏览器。</p>
+  </section>
+  <p id="status" role="status" aria-live="polite" hidden></p>
+  <button id="dispatch-dsh" type="button" style="position:fixed;right:18px;bottom:18px;z-index:20;border:0;border-radius:999px;padding:10px 18px;font:600 13px/1 'PingFang SC','Microsoft YaHei',sans-serif;color:#fff;background:#1a6dff;box-shadow:0 6px 18px rgba(26,109,255,.35);cursor:pointer">复制派活简报</button>
+</main>
+<footer><span>浙江阡陌城市产业发展有限公司</span><span>技术标助手 <small id="build-tag" style="color:#8a97a8"></small></span></footer>
+<script src="./vendor/jszip.min.js" defer></script>
+<script src="./vendor/docx-preview.min.js" defer></script>
+<script src="./word-preview.js" defer></script>
+<script src="./templates.js" defer></script>
+<script src="./app.js" defer></script>
+</html>

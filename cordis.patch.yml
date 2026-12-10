@@ -1,0 +1,5 @@
+# dsh-technical-bid-lite：安装时由安装器插入 profile 插件图，并把本包加入 dsh.profile.bundles。
+- insert:
+    - id: technical-bid-lite
+      name: dsh-technical-bid-lite
+      config: {}

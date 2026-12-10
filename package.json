@@ -1,0 +1,46 @@
+{
+  "name": "dsh-technical-bid-lite",
+  "version": "1.14.0",
+  "description": "施工技术标（施工组织设计）生成插件·公开精简版：注册 technical-bid-lite 技能，DSH 左侧栏提供「技术标工具台」（铁律/K 口径速查 + 命令复制）与「技术标助手」（内嵌通过式出件应用：上传招标资料→解析→目录→生成→下载 DOCX）。不含客户样本与证据库。",
+  "type": "module",
+  "main": "./index.mjs",
+  "exports": {
+    ".": "./index.mjs",
+    "./client": "./client/client.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.mjs",
+    "client",
+    "assets",
+    "README.md",
+    "cordis.patch.yml",
+    "LICENSE"
+  ],
+  "license": "SEE LICENSE IN LICENSE",
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "skill",
+    "technical-bid",
+    "施工技术标"
+  ],
+  "dsh": {
+    "manifestVersion": 1,
+    "bundle": {
+      "patch": "./cordis.patch.yml",
+      "listedByDefault": true
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-sidebar",
+        "@deepseek-ai/dsh-client-ui-layout"
+      ]
+    }
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
